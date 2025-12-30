@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molstar Custom Test</title>
+    <link rel="stylesheet" href="dist/molstar-custom-lib.css">
+    <style>
+        #molstar-wrapper {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="molstar-wrapper"></div>
+
+    <script src="dist/molstar-custom.js"></script>
+
+    <script>
+        async function init() {
+            // MolstarApp was attached to window in src/index.ts
+            const controller = await window.MolstarApp.init('molstar-wrapper');
+
+            // Load a structure (Example: 1LOL from RCSB)
+            await controller.loadModel(
+                'protein1', 
+                'https://models.rcsb.org/v1/1lol/full?encoding=bcif', 
+                'mmcif'
+            );
+
+            console.log('Molstar is ready and model is loaded');
+        }
+
+        init();
+    </script>
+</body>
+</html>
